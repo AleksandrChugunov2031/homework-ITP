@@ -2,35 +2,156 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Главная страница</title>
-    <link rel="icon" href="images/favicon.png" type="image/png">
-    <link rel="stylesheet" href="css/style.css">
+    <title>Главная - CS:GO Рулетка</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        /* Стили для колеса */
+        .wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+        }
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 8px solid #0f3460;
+            background: conic-gradient(
+                #e94560 0deg 60deg,
+                #533483 60deg 120deg,
+                #00b4d8 120deg 180deg,
+                #f4a261 180deg 240deg,
+                #2a9d8f 240deg 300deg,
+                #e9c46a 300deg 360deg
+            );
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+        }
+        /* Стрелка */
+        .pointer {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 25px solid #fff;
+            z-index: 10;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+        }
+        .controls { text-align: center; margin-top: 20px; }
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: #e94560;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        button:hover { background-color: #c1121f; transform: scale(1.05); }
+        button:disabled { background-color: #555; cursor: not-allowed; transform: none; }
+        .result {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 25px;
+            color: #e9c46a;
+            min-height: 30px;
+            text-shadow: 0 0 10px rgba(233, 196, 106, 0.5);
+        }
+    </style>
 </head>
 <body>
     <header>
-        <h1>Мой учебный сайт</h1>
+        <h1>Chugun drop</h1>
     </header>
     <nav>
-        <ul>
-            <li><a href="index.html">Главная</a></li>
-            <li><a href="page1.html">Фотографии</a></li>
-            <li><a href="page2.html">Аудио</a></li>
-            <li><a href="page3.html">Видео</a></li>
-        </ul>
+        <a href="index.html">Главная</a>
+        <a href="page1.html">Фотографии</a>
+        <a href="page2.html">Аудио</a>
+        <a href="page3.html">Видео</a>
     </nav>
     <main>
-        <h2>Добро пожаловать!</h2>
-        <p>Этот сайт создан в рамках выполнения практической работы №3.</p>
-        <p>Переходите по ссылкам ниже:</p>
-        <ul>
-            <li><a href="page1.html">Страница с фотографиями</a></li>
-            <li><a href="page2.html">Страница с аудиоплеером</a></li>
-            <li><a href="page3.html">Страница с видеоплеером</a></li>
-        </ul>
+        <h2 style="text-align:center;">Поймай дропчик</h2>
+        <p style="text-align:center;">Нажми на кнопку, чтобы прокрутить колесо и выиграть скин.</p>
+        
+        <div class="wheel-container">
+            <div class="pointer"></div>
+            <div class="wheel" id="wheel"></div>
+        </div>
+
+        <div class="controls">
+            <button id="spinBtn" onclick="spinWheel()">Крутить</button>
+        </div>
+        
+        <div class="result" id="resultText"></div>
+
+        <p style="text-align:center; margin-top:30px;">
+            <a href="page1.html">Фото</a> | 
+            <a href="page2.html">Аудио</a> | 
+            <a href="page3.html">Видео</a>
+        </p>
     </main>
     <footer>
-        <p>&copy; 2024 Практическая работа №3.</p>
+        <p>&copy; Награда придет в течение дня</p>
     </footer>
+
+    <script>
+        // Список скинов (6 штук = 6 секторов)
+        const skins = [
+            "AK-47 | Redline",
+            "AWP | Dragon Lore",
+            "M4A4 | Howl",
+            "Karambit | Fade",
+            "Desert Eagle | Blaze",
+            "Butterfly | Doppler"
+        ];
+
+        let isSpinning = false;
+        let currentRotation = 0;
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+            
+            const wheel = document.getElementById('wheel');
+            const resultDiv = document.getElementById('resultText');
+            const btn = document.getElementById('spinBtn');
+            
+            resultDiv.innerText = "Крутим...";
+            resultDiv.style.color = "#e9c46a";
+            btn.disabled = true;
+
+            // Выбираем случайный выигрышный сектор
+            const winningIndex = Math.floor(Math.random() * skins.length);
+            
+            // Вычисляем угол для остановки
+            const sectorCenter = winningIndex * 60 + 30;
+            const randomOffset = (Math.random() - 0.5) * 40; 
+            
+            // 5 полных оборотов + нужный угол
+            const targetRotation = currentRotation + 1800 + (360 - sectorCenter) - (currentRotation % 360) + randomOffset;
+
+            wheel.style.transform = `rotate(${targetRotation}deg)`;
+            currentRotation = targetRotation;
+
+            // Ждем окончания анимации (4 сек)
+            setTimeout(() => {
+                isSpinning = false;
+                btn.disabled = false;
+                const winSkin = skins[winningIndex];
+                resultDiv.innerText = `🎉 Вы выиграли: ${winSkin}!`;
+                resultDiv.style.color = "#2a9d8f";
+            }, 4000);
+        }
+    </script>
 </body>
 </html>
