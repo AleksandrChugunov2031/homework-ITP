@@ -67,20 +67,56 @@
             min-height: 30px;
             text-shadow: 0 0 10px rgba(233, 196, 106, 0.5);
         }
+
+        /* --- НОВЫЕ СТИЛИ ДЛЯ РЕГИСТРАЦИИ --- */
+        .btn-register-nav {
+            background-color: #2a9d8f !important;
+            margin-left: 15px;
+        }
+        .btn-register-nav:hover {
+            background-color: #21867a !important;
+        }
+        .register-banner {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        .btn-register-large {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #e94560, #533483);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+        }
+        .btn-register-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(233, 69, 96, 0.6);
+        }
     </style>
 </head>
 <body>
     <header>
-        <h1>Chugun drop</h1>
+        <h1>CS:GO Рулетка</h1>
     </header>
     <nav>
         <a href="index.html">Главная</a>
         <a href="page1.html">Фотографии</a>
         <a href="page2.html">Аудио</a>
         <a href="page3.html">Видео</a>
+        <!-- Добавили кнопку регистрации в меню -->
+        <a href="register.html" class="btn-register-nav" style="color: white; text-decoration: none; padding: 5px 15px; border-radius: 5px;">Регистрация</a>
     </nav>
     <main>
-        <h2 style="text-align:center;">Поймай дропчик</h2>
+        <h2 style="text-align:center;">Испытай удачу!</h2>
         <p style="text-align:center;">Нажми на кнопку, чтобы прокрутить колесо и выиграть скин.</p>
         
         <div class="wheel-container">
@@ -99,9 +135,17 @@
             <a href="page2.html">Аудио</a> | 
             <a href="page3.html">Видео</a>
         </p>
+
+        <!-- Блок с большой кнопкой регистрации -->
+        <div class="register-banner">
+            <h3>Хочешь сохранить свой выигрыш?</h3>
+            <p style="color: #888; margin-bottom: 10px;">Зарегистрируйся, чтобы не потерять свои скины!</p>
+            <a href="register.html" class="btn-register-large">Создать аккаунт</a>
+        </div>
+
     </main>
     <footer>
-        <p>&copy; Награда придет в течение дня</p>
+        <p>&copy; 2024 Студент. Рулетка не работает на реальные деньги.</p>
     </footer>
 
     <script>
